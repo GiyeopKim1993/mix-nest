@@ -604,7 +604,7 @@
         // the art. Cut/white loops are shifted onto the packer's normalised
         // frame, so the PDF and the preview put the outline exactly where the
         // collision test assumed it.
-        const sheetItems=sheet.result.placements.map(p=>{const shift=p.outlineShift||[0,0],src=sheet.subset[p._idx];return {...src,cutPaths:CutVector.shiftLoops(src.cutPaths,shift[0],shift[1]),whitePaths:CutVector.shiftLoops(src.whitePaths,shift[0],shift[1]),xMm:p.xMm,yMm:p.yMm,widthMm:p.sourceWidthMm,heightMm:p.sourceHeightMm,rot:p.rot};});
+        const sheetItems=sheet.result.placements.map(p=>{const shift=p.outlineShift||[0,0],src=sheet.subset[p._idx];return {...src,cutPaths:CutVector.shiftLoops(src.cutPaths,shift[0],shift[1]),whitePaths:CutVector.shiftLoops(src.whitePaths,shift[0],shift[1]),xMm:p.xMm,yMm:p.yMm,widthMm:p.widthMm,heightMm:p.heightMm,rot:p.rot};});
         const bases=sheet.result.bases.map(b=>({xMm:b.xMm,yMm:b.yMm,outer:g.outer,slit:g.slit}));
         const blob=await OutlinePDF.createSheet({sheetWidthMm:opt.sheetWidthMm,sheetHeightMm:opt.sheetHeightMm,items:sheetItems,bases,whiteName:names.white,cutName:names.cut,whiteTint:tintDefault});
         saved.push(`${stem}-nesting-${opt.sheetWidthMm}x${opt.sheetHeightMm}-s${si+1}.pdf`);
